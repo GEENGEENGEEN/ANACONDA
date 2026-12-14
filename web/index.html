@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Anaconda → Interpreter</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=IBM+Plex+Mono:wght@400;500&family=Syne:wght@500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="styles.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="top">
+      <div>
+        <div class="brand">
+          <h1>Anaconda</h1>
+          <span class="tag">CSC 112</span>
+        </div>
+        <p class="blurb">
+          <code>int</code> and <code>char</code>, arithmetic, and <code>print</code>.
+          Flex and Bison parse Anaconda; this page runs the four phases in your browser.
+        </p>
+      </div>
+      <button type="button" class="expand-btn" id="expandBtn" aria-expanded="false">Expand</button>
+    </header>
+
+    <section class="docs" id="docs" aria-label="What the words do">
+      <h2>What the words do</h2>
+      <div class="doc-grid">
+        <div class="doc-card">
+          <code>x: int = 15</code>
+          <p>Declare an integer. You may write <code>x: int</code> and assign later.</p>
+        </div>
+        <div class="doc-card">
+          <code>c: char = 'A'</code>
+          <p>Declare one character. Single quotes hold one character.</p>
+        </div>
+        <div class="doc-card">
+          <code>x += 2 * 3</code>
+          <p>Assign with <code>=</code>, <code>+=</code>, or <code>-=</code>. <code>**</code> is power; <code>//</code> is floor division.</p>
+        </div>
+        <div class="doc-card">
+          <code>print("hi", x)</code>
+          <p>Print text and values, separated by spaces. Strings only appear inside <code>print</code>.</p>
+        </div>
+        <div class="doc-card">
+          <code>char(c + 1)</code>
+          <p>Casts: <code>int(...)</code> and <code>char(...)</code> (char must be 0–127).</p>
+        </div>
+        <div class="doc-card">
+          <code># comment</code>
+          <p>Comment to end of line. One statement per line.</p>
+        </div>
+      </div>
+      <ul>
+        <li>Give a name a value before you read it or print it.</li>
+        <li>Keywords cannot be names: <code>int</code>, <code>char</code>, <code>print</code>.</li>
+        <li>Phases: Lexical → Syntax → Semantic → Execution.</li>
+      </ul>
+    </section>
+
+    <div class="workspace">
+      <section class="panel" aria-label="Source">
+        <div class="panel-head">
+          <div class="toolbar">
+            <label for="example">Example</label>
+            <select id="example" name="Example">
+              <option value="sample">Sample</option>
+              <option value="hello">Hello</option>
+              <option value="demo">Title demo</option>
+              <option value="rot13">ROT13</option>
+              <option value="cfg">Caesar / CFG</option>
+            </select>
+            <button type="button" class="run-btn" id="runBtn">Run</button>
+          </div>
+        </div>
+        <div class="editor-wrap">
+          <div class="gutter" id="gutter" aria-hidden="true">1</div>
+          <textarea id="source" name="Anaconda source" spellcheck="false" aria-label="Anaconda source"></textarea>
+        </div>
+        <div class="printout">
+          <h3>print output</h3>
+          <div class="status" id="status">Ready.</div>
+          <pre id="output"></pre>
+          <div id="symbols-line"></div>
+        </div>
+      </section>
+
+      <section class="panel" aria-label="Phases">
+        <div class="panel-head">
+          <div class="tabs" role="tablist">
+            <button type="button" class="tab" role="tab" id="tab-tokens" aria-selected="true" data-tab="tokens">Tokens</button>
+            <button type="button" class="tab" role="tab" id="tab-tree" aria-selected="false" data-tab="tree">Tree</button>
+            <button type="button" class="tab" role="tab" id="tab-symbols" aria-selected="false" data-tab="symbols">Symbols</button>
+          </div>
+          <button type="button" class="copy-btn" id="copyBtn">Copy</button>
+        </div>
+        <div class="right-body">
+          <div id="panel-tokens">
+            <h2 class="section-title">Tokens</h2>
+            <p class="section-note">Phase 1 — Flex splits the source into tokens.</p>
+            <div class="token-chips" id="tokenChips"></div>
+            <table class="data" id="tokenTable">
+              <thead>
+                <tr><th>LINE</th><th>TOKEN</th><th>LEXEME / VALUE</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="panel-tree" class="hidden">
+            <h2 class="section-title">Syntax tree</h2>
+            <p class="section-note">Phase 2 — Bison builds the tree from the grammar.</p>
+            <pre class="tree-view" id="treeView"></pre>
+          </div>
+          <div id="panel-symbols" class="hidden">
+            <h2 class="section-title">Symbol table</h2>
+            <p class="section-note">Phases 3–4 — declarations and final values after execution.</p>
+            <table class="data" id="symbolTable">
+              <thead>
+                <tr><th>NAME</th><th>TYPE</th><th>DECLARED</th><th>VALUE</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+        </div>
+      </section>
+    </div>
+  </div>
+
+  <script src="anaconda.js"></script>
+  <script src="app.js"></script>
+</body>
+</html>

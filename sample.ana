@@ -1,0 +1,4 @@
+x: int = 15
+c: char = 'A'
+x += 2 * 3
+print("x is", x, "and the next char is", char(c + 1))

@@ -13,6 +13,17 @@ print("x is", x, "and the next char is", char(c + 1))
 x is 21 and the next char is B
 ```
 
+## Web playground
+
+A YAP-style browser demo lives in `web/` (editor, Run, Tokens / Tree / Symbols):
+
+```
+cd web
+python -m http.server 8765
+```
+
+Open http://127.0.0.1:8765/ — deploy the `web` folder to Vercel if you want a public link.
+
 ## Build and run on Windows (WinFlexBison + GCC/MinGW)
 
 ```
