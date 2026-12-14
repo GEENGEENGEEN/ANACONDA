@@ -1,0 +1,12 @@
+# Each line from 3 on has a semantic error
+a: int = 5
+a: int = 6
+b: char = 66
+print(missing)
+c: int
+print(c + 1)
+d: char = 'x'
+d += 1
+e: int = e + 1
+f = 10
+print("never runs")

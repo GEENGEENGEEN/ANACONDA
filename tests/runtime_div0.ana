@@ -1,0 +1,5 @@
+x: int = 10
+y: int = 0
+print("before")
+print(x / y)
+print("after")

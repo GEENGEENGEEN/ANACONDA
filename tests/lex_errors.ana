@@ -1,0 +1,8 @@
+# Each line below has one lexical error
+a: int = 5 $ 2
+9lives: int = 9
+b: char = 'AB'
+d: char = ''
+e: char = 'x
+msg: int = "no closing quote
+n: int = 99999999999

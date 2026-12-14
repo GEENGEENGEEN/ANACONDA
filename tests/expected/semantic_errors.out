@@ -1,0 +1,8 @@
+Semantic error at line 3: variable 'a' is already declared at line 2
+Semantic error at line 4: cannot store an int value in char variable 'b' (convert it with char(...))
+Semantic error at line 5: variable 'missing' is not declared
+Semantic error at line 7: variable 'c' is used before it is given a value
+Semantic error at line 9: 'd +=' gives an int, which cannot be stored in char variable 'd' (write d = char(d + ...))
+Semantic error at line 10: variable 'e' is not declared
+Semantic error at line 11: variable 'f' is not declared
+7 error(s). The program was not run.

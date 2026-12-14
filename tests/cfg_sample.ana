@@ -1,0 +1,19 @@
+# Caesar cipher: shift each letter of "CTF" by 3
+shift: int = 3
+first: char = 'C'
+second: char = 'T'
+third: char = 'F'
+
+first = char((first - 'A' + shift) % 26 + 'A')
+second = char((second - 'A' + shift) % 26 + 'A')
+third = char((third - 'A' + shift) % 26 + 'A')
+print("Encrypted:", first, second, third)
+
+# Key and block math for a 100-byte payload
+key: int = 0x41
+payload: int = 100
+blocks: int = payload // 16
+padding: int = 16 - payload % 16
+print("Key:", key, "as char:", char(key))
+print("Blocks:", blocks, "Padding:", padding)
+print("Byte values:", 2 ** 8)

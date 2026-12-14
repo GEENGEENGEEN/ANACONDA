@@ -1,0 +1,52 @@
+# ROT13 detector
+# Edit the plaintext (p*) and candidate ciphertext (c*) chars below.
+# Score 0  => yes, the candidate IS the ROT13 of the plaintext
+# Score >0 => no
+#
+# Example: "HELLO" vs "URYYB"  (classic ROT13 pair)
+# Example fail: change c4 to 'Z' and the score becomes non-zero
+
+shift: int = 13
+
+# --- plaintext ---
+p0: char = 'H'
+p1: char = 'E'
+p2: char = 'L'
+p3: char = 'L'
+p4: char = 'O'
+
+# --- candidate ciphertext ---
+c0: char = 'U'
+c1: char = 'R'
+c2: char = 'Y'
+c3: char = 'Y'
+c4: char = 'B'
+
+# ROT13 of each plaintext letter (A-Z)
+r0: char = char((p0 - 'A' + shift) % 26 + 'A')
+r1: char = char((p1 - 'A' + shift) % 26 + 'A')
+r2: char = char((p2 - 'A' + shift) % 26 + 'A')
+r3: char = char((p3 - 'A' + shift) % 26 + 'A')
+r4: char = char((p4 - 'A' + shift) % 26 + 'A')
+
+print("Plaintext: ", p0, p1, p2, p3, p4)
+print("ROT13 of it:", r0, r1, r2, r3, r4)
+print("Candidate:  ", c0, c1, c2, c3, c4)
+
+# Per-char mismatch: 0 means that letter matches
+d0: int = (r0 - c0) * (r0 - c0)
+d1: int = (r1 - c1) * (r1 - c1)
+d2: int = (r2 - c2) * (r2 - c2)
+d3: int = (r3 - c3) * (r3 - c3)
+d4: int = (r4 - c4) * (r4 - c4)
+
+score: int = d0 + d1 + d2 + d3 + d4
+print("Mismatch score (0 = is ROT13):", score)
+
+# Also decode the candidate back with ROT13 (ROT13 is its own inverse)
+d0c: char = char((c0 - 'A' + shift) % 26 + 'A')
+d1c: char = char((c1 - 'A' + shift) % 26 + 'A')
+d2c: char = char((c2 - 'A' + shift) % 26 + 'A')
+d3c: char = char((c3 - 'A' + shift) % 26 + 'A')
+d4c: char = char((c4 - 'A' + shift) % 26 + 'A')
+print("Candidate decoded:", d0c, d1c, d2c, d3c, d4c)

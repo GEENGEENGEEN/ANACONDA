@@ -1,0 +1,10 @@
+# Anaconda sample: declarations, assignment, arithmetic, print
+x: int = 15
+y: int = 4
+c: char = 'A'
+
+x = x - 1
+x += 2 * (y % 3)
+print(x + y * 2)
+print(c)
+print("x is", x, "and the next char is", char(c + 1))

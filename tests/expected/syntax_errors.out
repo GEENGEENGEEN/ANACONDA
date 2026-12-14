@@ -1,0 +1,9 @@
+Syntax error at line 2: unexpected integer, expecting end of line or '='
+Syntax error at line 3: unexpected end of line
+Syntax error at line 4: unexpected end of line, expecting ')' or ','
+Syntax error at line 5: unexpected variable name, expecting int or char
+Syntax error at line 6: unexpected int, expecting end of file or print or variable name
+Syntax error at line 7: unexpected variable name, expecting '('
+Syntax error at line 8: unexpected end of line
+Syntax error at line 9: unexpected end of line
+8 error(s). The program was not run.

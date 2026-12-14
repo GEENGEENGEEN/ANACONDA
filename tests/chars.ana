@@ -1,0 +1,14 @@
+# Chars: stored as ASCII codes, printed as characters
+c: char = 'A'
+code: int = c               # a char stored in an int keeps its code
+print(c, code)              # A 65
+print(c + 1)                # 66   arithmetic gives an int
+print(char(c + 1))          # B    char(...) converts back
+print(int('a') - int('A'))  # 32
+c = char(code + 2)
+print("c is now", c)        # c is now C
+later: int                  # declared now, given a value later
+later = 5
+print("later =", later)
+print()                     # empty line
+print("tab:\tend")

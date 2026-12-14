@@ -1,0 +1,8 @@
+Lexical error at line 2: unexpected character '$'
+Lexical error at line 3: a name cannot start with a digit
+Lexical error at line 4: a char literal holds exactly one character (use " " for text)
+Lexical error at line 5: empty char literal ''
+Lexical error at line 6: char literal is missing its closing '
+Lexical error at line 7: string is missing its closing "
+Lexical error at line 8: integer is too large
+7 error(s). The program was not run.

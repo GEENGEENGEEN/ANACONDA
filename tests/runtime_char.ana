@@ -1,0 +1,2 @@
+n: int = 200
+c: char = char(n)

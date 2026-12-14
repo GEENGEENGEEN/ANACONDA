@@ -1,0 +1,9 @@
+# Each line below has one syntax error
+x: int 5
+y =
+print("hi"
+z: float = 2
+int a = 3
+print x
+w: int = (1 + 2
+v: int = 3 +
