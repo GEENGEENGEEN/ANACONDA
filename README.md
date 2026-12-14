@@ -22,7 +22,10 @@ cd web
 python -m http.server 8765
 ```
 
-Open http://127.0.0.1:8765/ — deploy the `web` folder to Vercel if you want a public link.
+Open http://127.0.0.1:8765/
+
+Live on Vercel: https://anaconda-playground.vercel.app  
+(Project root is set to `web`. Redeploy with `cd web && vercel --prod`, or push to GitHub after committing `web/`.)
 
 ## Build and run on Windows (WinFlexBison + GCC/MinGW)
 
