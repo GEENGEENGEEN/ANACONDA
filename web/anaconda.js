@@ -825,6 +825,15 @@
       errors.push(`Runtime error at line ${exec.runtimeError.line}: ${exec.runtimeError.message}`);
     }
 
+    let mips = null;
+    if (typeof global.AnacondaMips !== "undefined" && global.AnacondaMips.generate) {
+      try {
+        mips = global.AnacondaMips.generate(parsed.program, exec.symbols);
+      } catch (e) {
+        mips = null;
+      }
+    }
+
     return {
       ok: !exec.runtimeError,
       phase: 4,
@@ -834,7 +843,8 @@
       symbols: exec.symbols,
       output: exec.output,
       errors,
-      semanticOk: true
+      semanticOk: true,
+      mips
     };
   }
 

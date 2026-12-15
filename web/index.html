@@ -19,7 +19,7 @@
         </div>
         <p class="blurb">
           <code>int</code> and <code>char</code>, arithmetic, and <code>print</code>.
-          Flex and Bison parse Anaconda; this page runs the four phases in your browser.
+          Flex and Bison parse Anaconda; this page runs the four phases and writes MIPS64 words.
         </p>
       </div>
       <button type="button" class="expand-btn" id="expandBtn" aria-expanded="false">Expand</button>
@@ -90,20 +90,51 @@
       <section class="panel" aria-label="Phases">
         <div class="panel-head">
           <div class="tabs" role="tablist">
-            <button type="button" class="tab" role="tab" id="tab-tokens" aria-selected="true" data-tab="tokens">Tokens</button>
+            <button type="button" class="tab" role="tab" id="tab-mips" aria-selected="true" data-tab="mips">MIPS64</button>
+            <button type="button" class="tab" role="tab" id="tab-hex" aria-selected="false" data-tab="hex">Hex</button>
+            <button type="button" class="tab" role="tab" id="tab-tokens" aria-selected="false" data-tab="tokens">Tokens</button>
             <button type="button" class="tab" role="tab" id="tab-tree" aria-selected="false" data-tab="tree">Tree</button>
             <button type="button" class="tab" role="tab" id="tab-symbols" aria-selected="false" data-tab="symbols">Symbols</button>
           </div>
           <button type="button" class="copy-btn" id="copyBtn">Copy</button>
         </div>
         <div class="right-body">
-          <div id="panel-tokens">
-            <h2 class="section-title">Tokens</h2>
-            <p class="section-note">Phase 1 — Flex splits the source into tokens.</p>
+          <div id="panel-mips">
+            <h2 class="section-title">MIPS64</h2>
+            <p class="section-note">EduMIPS64 listing: <code>.data</code> then <code>.code</code>. Opcodes come from the codebook.</p>
+            <pre class="tree-view asm-view" id="mipsListing"></pre>
+          </div>
+          <div id="panel-hex" class="hidden">
+            <h2 class="section-title">Hex and binary</h2>
+            <p class="section-note">Each instruction is 32 bits. Binary is those bits; hex is the same word as 8 digits.</p>
+            <table class="data" id="hexTable">
+              <thead>
+                <tr><th>PC</th><th>MIPS64</th><th>BITS</th><th>HEX</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <h2 class="section-title mem-title">Memory image</h2>
+            <table class="data" id="memTable">
+              <thead>
+                <tr><th>ADDRESS</th><th>REPRESENTATION</th><th>WHAT</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+          </div>
+          <div id="panel-tokens" class="hidden">
+            <h2 class="section-title">Tokens and symbol table</h2>
+            <p class="section-note">Flex splits the source into tokens. Each <code>int</code>/<code>char</code> gets the next register, starting at R1. R0 stays 0.</p>
             <div class="token-chips" id="tokenChips"></div>
             <table class="data" id="tokenTable">
               <thead>
                 <tr><th>LINE</th><th>TOKEN</th><th>LEXEME / VALUE</th></tr>
+              </thead>
+              <tbody></tbody>
+            </table>
+            <h2 class="section-title mem-title">Registers</h2>
+            <table class="data" id="regTable">
+              <thead>
+                <tr><th>#</th><th>NAME</th><th>KIND</th><th>REGISTER</th></tr>
               </thead>
               <tbody></tbody>
             </table>
@@ -128,6 +159,7 @@
     </div>
   </div>
 
+  <script src="mips.js"></script>
   <script src="anaconda.js"></script>
   <script src="app.js"></script>
 </body>

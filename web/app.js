@@ -88,9 +88,13 @@ print("Byte values:", 2 ** 8)
   const symbolTableBody = document.querySelector("#symbolTable tbody");
   const treeView = document.getElementById("treeView");
   const tokenChips = document.getElementById("tokenChips");
+  const mipsListing = document.getElementById("mipsListing");
+  const hexTableBody = document.querySelector("#hexTable tbody");
+  const memTableBody = document.querySelector("#memTable tbody");
+  const regTableBody = document.querySelector("#regTable tbody");
 
   let lastResult = null;
-  let activeTab = "tokens";
+  let activeTab = "mips";
 
   function syncGutter() {
     const n = Math.max(1, source.value.split("\n").length);
@@ -152,6 +156,36 @@ print("Byte values:", 2 ** 8)
     });
   }
 
+  function renderMips(result) {
+    const m = result.mips;
+    if (!m) {
+      mipsListing.textContent = "(no MIPS64 — fix errors first)";
+      hexTableBody.innerHTML = "";
+      memTableBody.innerHTML = "";
+      regTableBody.innerHTML = "";
+      return;
+    }
+    mipsListing.textContent = m.listing;
+    hexTableBody.innerHTML = "";
+    (m.instructions || []).forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${row.pc}</td><td class="asm">${escapeHtml(row.asm)}</td><td class="bits">${escapeHtml(row.bits)}</td><td class="hex">${escapeHtml(row.hex)}</td>`;
+      hexTableBody.appendChild(tr);
+    });
+    memTableBody.innerHTML = "";
+    (m.memory || []).forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${row.addr}</td><td class="hex">${escapeHtml(row.representation)}</td><td class="val">${escapeHtml(row.what)}</td>`;
+      memTableBody.appendChild(tr);
+    });
+    regTableBody.innerHTML = "";
+    (m.registers || []).forEach((row) => {
+      const tr = document.createElement("tr");
+      tr.innerHTML = `<td>${row.index}</td><td class="name">${escapeHtml(row.name)}</td><td>${escapeHtml(row.kind)}</td><td class="tok">${escapeHtml(row.register)}</td>`;
+      regTableBody.appendChild(tr);
+    });
+  }
+
   function escapeHtml(s) {
     return String(s)
       .replace(/&/g, "&amp;")
@@ -165,15 +199,21 @@ print("Byte values:", 2 ** 8)
     document.querySelectorAll(".tab").forEach((btn) => {
       btn.setAttribute("aria-selected", btn.dataset.tab === name ? "true" : "false");
     });
-    document.getElementById("panel-tokens").classList.toggle("hidden", name !== "tokens");
-    document.getElementById("panel-tree").classList.toggle("hidden", name !== "tree");
-    document.getElementById("panel-symbols").classList.toggle("hidden", name !== "symbols");
+    ["mips", "hex", "tokens", "tree", "symbols"].forEach((id) => {
+      document.getElementById("panel-" + id).classList.toggle("hidden", name !== id);
+    });
   }
 
   function copyActive() {
     if (!lastResult) return;
     let text = "";
-    if (activeTab === "tokens") {
+    if (activeTab === "mips") {
+      text = (lastResult.mips && lastResult.mips.listing) || "";
+    } else if (activeTab === "hex") {
+      text = ((lastResult.mips && lastResult.mips.instructions) || [])
+        .map((r) => `${r.pc}\t${r.asm}\t${r.bits}\t${r.hex}`)
+        .join("\n");
+    } else if (activeTab === "tokens") {
       text = (lastResult.tokens || [])
         .map((r) => `${r.line}\t${r.token}\t${r.value || ""}`)
         .join("\n");
@@ -197,6 +237,7 @@ print("Byte values:", 2 ** 8)
     renderTokens(result);
     renderTree(result);
     renderSymbols(result);
+    renderMips(result);
 
     if (result.errors && result.errors.length) {
       status.textContent = result.ok
@@ -209,7 +250,10 @@ print("Byte values:", 2 ** 8)
       }
     } else {
       status.classList.remove("err");
-      status.textContent = `${result.tokenCount} tokens · phases 1–4 ok.`;
+      const n = result.mips ? result.mips.count : 0;
+      status.textContent = n
+        ? `${n} instructions transformed.`
+        : `${result.tokenCount} tokens · phases 1–4 ok.`;
       output.textContent = (result.output || []).join("\n");
     }
 

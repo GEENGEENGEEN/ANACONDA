@@ -320,6 +320,11 @@ table.data td.name { color: var(--accent); }
   line-height: 1.4;
 }
 .tree-view .hl { color: var(--pink); }
+.asm-view { color: var(--pink); font-size: 0.78rem; }
+.mem-title { margin-top: 1.25rem; }
+table.data td.asm { color: var(--pink); }
+table.data td.bits { color: #9a9a9a; font-size: 0.68rem; }
+table.data td.hex { color: var(--accent); }
 
 .token-chips {
   display: flex;

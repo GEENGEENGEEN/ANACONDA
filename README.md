@@ -24,8 +24,8 @@ python -m http.server 8765
 
 Open http://127.0.0.1:8765/
 
-Live on Vercel: https://anaconda-playground.vercel.app  
-(Project root is set to `web`. Redeploy with `cd web && vercel --prod`, or push to GitHub after committing `web/`.)
+Live on Vercel: https://anaconda-beta.vercel.app  
+(Project root is `web`. From the repo root: `vercel --prod`.)
 
 ## Build and run on Windows (WinFlexBison + GCC/MinGW)
 
